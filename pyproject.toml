@@ -12,7 +12,7 @@ dependencies = [
 ]
 
 [project.scripts]
-regidexplore = "regidexplore:main"
+regidexplore = "regidexplore.cli:app"
 
 [build-system]
 requires = ["hatchling"]
