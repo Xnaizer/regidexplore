@@ -1,5 +1,5 @@
 import os
-from regidexplore.display import defaultcp, correctcp, errorcp, infocp
+from regidexplore.display import defaultcp, correctcp, errorcp, infocp, clear_console
 
 def start_explorer(path: str = ".") -> None:
     cwd = os.path.abspath(os.path.expanduser(path))
@@ -25,6 +25,8 @@ def start_explorer(path: str = ".") -> None:
                     defaultcp("coming soon")
                 case "pwd":
                     defaultcp("coming soon")
+                case "clear" | "cls":
+                    clear_console()
                 case "exit":
                     errorcp("NOOooo WhY wHYY dOnT lEaVE mEEee..")
                     break

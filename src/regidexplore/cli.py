@@ -28,5 +28,10 @@ def version():
 def about():
     defaultcp("[bold cyan]RegidExplore[/bold cyan]\nRegionsid File Explorer CLI.\nCreated by [red]xnaizer.[/red]")
 
+@app.command()
+def help():
+    defaultcp("Coming soon")
+
+
 if __name__ == "__main__":
     app()
