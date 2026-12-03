@@ -1,5 +1,4 @@
 import os
-from datetime import datetime
 
 def list_dir(path: str, show_hidden: bool = False) -> list[os.DirEntry]:
     entries = []
@@ -54,7 +53,7 @@ def list_dir(path: str, show_hidden: bool = False) -> list[os.DirEntry]:
 
     return entries 
 
-def change_dir(current: str, target: str) -> None:
+def change_dir(current: str, target: str) -> str:
     new_path = os.path.abspath(os.path.join(current, os.path.expanduser(target)))
 
     if not os.path.exists(new_path):
@@ -66,9 +65,27 @@ def change_dir(current: str, target: str) -> None:
     
     return new_path
 
-def file_info(path: str) -> None:
-    pass
+def file_info(path: str) -> dict:
+    if not os.path.exists(path):
+        raise FileNotFoundError(f"Path not found: {path}")
 
+    file_name = os.path.basename(path)
+    stats_info = os.stat(path)
+    name, extension = os.path.splitext(file_name)
+
+    return {
+        "name": file_name,
+        "base_name": name,
+        "extension": extension if extension != '' else None,
+        "size": stats_info.st_size,
+        "parent_dir": os.path.dirname(path),
+        "can_read": os.access(path, os.R_OK),
+        "can_write": os.access(path, os.W_OK),
+        "last_edited": stats_info.st_mtime,
+        "last_access": stats_info.st_atime,
+        "created_time": stats_info.st_ctime
+    }
+    
 def make_folder(path: str) -> None:
     pass
 

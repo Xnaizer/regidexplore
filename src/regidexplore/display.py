@@ -49,3 +49,21 @@ def list_dir_to_table(entries: list[dict], title: str = "") -> None:
 
 def clear_console():
     console.clear()
+
+def info_to_list(data: dict) -> None:
+    table_info = Table(title = f"Information of {data['name']}")
+    table_info.add_column("Attribute", justify="left", style="cyan")
+    table_info.add_column("Value", justify="left", style="green")
+
+    data["parent_dir"] = data["parent_dir"].split("/")[-1]
+    data["size"] = format_bytes(int(data["size"] if data["size"] != None else 0))
+    data["last_edited"] = format_time(int(data["last_edited"]))
+    data["last_access"] = format_time(int(data["last_access"]))
+    data["created_time"] = format_time(int(data["created_time"]))
+
+    for key,value in data.items():
+        table_info.add_row(str(key), str(value))
+    
+    console.print()    
+    console.print(table_info)
+    console.print()
