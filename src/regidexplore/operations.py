@@ -35,7 +35,7 @@ def list_dir(path: str, show_hidden: bool = False) -> list[os.DirEntry]:
             })
 
     # listdir is slower than scandir so we alter it.
-    
+
     # for item in os.listdir(path):
     #     item_path = os.path.join(path, item)
     #     if item[0] == "." and not show_hidden:
@@ -55,7 +55,16 @@ def list_dir(path: str, show_hidden: bool = False) -> list[os.DirEntry]:
     return entries 
 
 def change_dir(current: str, target: str) -> None:
-    pass
+    new_path = os.path.abspath(os.path.join(current, os.path.expanduser(target)))
+
+    if not os.path.exists(new_path):
+        raise FileNotFoundError(f"Path not found: {new_path}")
+    if not os.path.isdir(new_path):
+        raise NotADirectoryError(f"Not a directory: {new_path}")
+    if not os.access(new_path, os.R_OK | os.W_OK):
+        raise PermissionError(f"Permission denied: {new_path}")
+    
+    return new_path
 
 def file_info(path: str) -> None:
     pass
