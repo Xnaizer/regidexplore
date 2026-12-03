@@ -51,19 +51,32 @@ def clear_console():
     console.clear()
 
 def info_to_list(data: dict) -> None:
-    table_info = Table(title = f"Information of {data['name']}")
-    table_info.add_column("Attribute", justify="left", style="cyan")
-    table_info.add_column("Value", justify="left", style="green")
 
-    data["parent_dir"] = data["parent_dir"].split("/")[-1]
-    data["size"] = format_bytes(int(data["size"] if data["size"] != None else 0))
-    data["last_edited"] = format_time(int(data["last_edited"]))
-    data["last_access"] = format_time(int(data["last_access"]))
-    data["created_time"] = format_time(int(data["created_time"]))
+    def valuate(value, formatter = str) -> str:
+        return "-" if value is None else escape(formatter(value))
 
-    for key,value in data.items():
-        table_info.add_row(str(key), str(value))
+    rows = [
+        ("Name", valuate(data["name"])),
+        ("Type", valuate(data["type"])),
+        ("Path", valuate(data["path"])),
+        ("Extension", valuate(data["extension"])),
+        ("Size", valuate(data["size"], format_bytes)),
+        ("Permissions", valuate(data["permissions"])),
+        ("Readable", "Yes" if data["can_read"] else "No"),
+        ("Writable", "Yes" if data["can_write"] else "No"),
+        ("Modified", valuate(data["modified"], format_time)),
+        ("Accessed", valuate(data["accessed"], format_time)),
+        ("Created", valuate(data["created"], format_time)),
+    ]
+
+
+    table = Table(title = f"Information of {escape(data['name'])}")
+    table.add_column("Attribute", justify="left", style="cyan")
+    table.add_column("Value", justify="left", style="green")
+
+    for key,value in rows:
+        table.add_row(key, value)
     
     console.print()    
-    console.print(table_info)
+    console.print(table)
     console.print()
