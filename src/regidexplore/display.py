@@ -1,5 +1,7 @@
 from rich.console import Console
 from rich.markup import escape
+from rich.table import Table
+from regidexplore.utils import format_bytes
 
 console = Console()
 PREFIX = escape("[REGX]")
@@ -25,8 +27,24 @@ def errorcp(error: Exception | str) -> None:
     console.print(f"\n{PREFIX}: [red]{error}[/red]\n")
 
 # used for multiple output without spacing 
-def nospacecp(text: str) -> None:
-    console.print(f"{PREFIX}: {text}")
+def nospacecp(text: str, prefix: bool = False) -> None:
+    console.print(f"{f"{PREFIX}: " if prefix else ''} - {text}")
+
+def list_dir_to_table(list: list[str], title: str = "") -> None:
+    table = Table(title=title)
+
+    table.add_column("Name", justify="left", style="bold red")
+    table.add_column("Type", justify="left", style="cyan")
+    table.add_column("Size", justify="right", style="green")
+    table.add_column("Last Modified", justify="center", style="yellow")
+    
+    for value in list:
+        data = value.split("|")
+        table.add_row(data[0], data[1], format_bytes(int(data[2])), data[3])
+
+    console.print("\n")
+    console.print(table)
+    console.print("\n")
 
 def clear_console():
     console.clear()

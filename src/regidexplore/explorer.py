@@ -1,5 +1,6 @@
 import os
-from regidexplore.display import defaultcp, correctcp, errorcp, infocp, clear_console
+from regidexplore.display import defaultcp, correctcp, errorcp, infocp, clear_console, list_dir_to_table
+from regidexplore.operations import list_dir
 
 def start_explorer(path: str = ".") -> None:
     cwd = os.path.abspath(os.path.expanduser(path))
@@ -19,8 +20,9 @@ def start_explorer(path: str = ".") -> None:
             match command:
                 case "hey":
                     correctcp("hewwo hewwo.. :D")
-                case "ls":
-                    defaultcp("coming soon")
+                case "ls" | "dir":
+                    show_hidden = "-a" in args
+                    list_dir_to_table(list_dir(cwd, show_hidden), "List Of Directory")
                 case "cd":
                     defaultcp("coming soon")
                 case "pwd":

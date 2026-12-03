@@ -1,6 +1,15 @@
 
-def format_size(size: int) -> str:
-    pass
+def format_bytes(size: int) -> str:
+    units = ["Bytes", "KB", "MB", "GB", "TB", "PB"]
+    power = 1024
+
+    for unit in units:
+        if abs(size) < power:
+            return f"{size:.1f} {unit}"
+        size /= power
+
+    return f"{size:.1f} EB"
+    
 
 def format_time(timestamp: str) -> str:
     pass
