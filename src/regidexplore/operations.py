@@ -2,26 +2,57 @@ import os
 from datetime import datetime
 
 def list_dir(path: str, show_hidden: bool = False) -> list[os.DirEntry]:
-    result = []
+    entries = []
 
+    with os.scandir(path) as data:
+        for item in data:
+            if not show_hidden and item.name.startswith("."):
+                continue
 
-    for item in os.listdir(path):
-        item_path = os.path.join(path, item)
-        if item[0] == "." and not show_hidden:
-            continue
+            try:
+                item_stats = item.stat(follow_symlinks=False)
+            except OSError:
+                entries.append({
+                    "name": item.name,
+                    "type": "Unknown",
+                    "size": None, 
+                    "mtime": None
+                })
+                continue
+
+            if item.is_symlink():
+                kind = "Symlink"
+            elif item.is_dir():
+                kind = "Directory"
+            else:
+                kind = "File"
+
+            entries.append({
+                "name": item.name,
+                "type": kind,
+                "size": item_stats.st_size,
+                "mtime": item_stats.st_mtime,
+            })
+
+    # listdir is slower than scandir so we alter it.
+    
+    # for item in os.listdir(path):
+    #     item_path = os.path.join(path, item)
+    #     if item[0] == "." and not show_hidden:
+    #         continue
         
-        if os.path.isfile(item_path):
-            file_size = os.path.getsize(item_path)
-            last_edited = datetime.fromtimestamp(os.path.getmtime(item_path))
+    #     if os.path.isfile(item_path):
+    #         file_size = os.path.getsize(item_path)
+    #         last_edited = datetime.fromtimestamp(os.path.getmtime(item_path))
             
-            result.append(f"{item} | File | {file_size} | {last_edited}")
+    #         entries.append(f"{item} | File | {file_size} | {last_edited}")
 
-        elif os.path.isdir(item_path):
-            path_size = os.path.getsize(item_path)
-            last_edited = datetime.fromtimestamp(os.path.getmtime(item_path))
-            result.append(f"{item} | Directory | {path_size} | {last_edited}")
+    #     elif os.path.isdir(item_path):
+    #         path_size = os.path.getsize(item_path)
+    #         last_edited = datetime.fromtimestamp(os.path.getmtime(item_path))
+    #         entries.append(f"{item} | Directory | {path_size} | {last_edited}")
 
-    return result 
+    return entries 
 
 def change_dir(current: str, target: str) -> None:
     pass

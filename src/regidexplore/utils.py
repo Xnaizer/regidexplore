@@ -1,3 +1,4 @@
+from datetime import datetime
 
 def format_bytes(size: int) -> str:
     units = ["Bytes", "KB", "MB", "GB", "TB", "PB"]
@@ -12,4 +13,4 @@ def format_bytes(size: int) -> str:
     
 
 def format_time(timestamp: str) -> str:
-    pass
+    return datetime.fromtimestamp(timestamp).strftime("%Y-%m-%d %H:%M")

@@ -1,7 +1,7 @@
 from rich.console import Console
 from rich.markup import escape
 from rich.table import Table
-from regidexplore.utils import format_bytes
+from regidexplore.utils import format_bytes, format_time
 
 console = Console()
 PREFIX = escape("[REGX]")
@@ -30,7 +30,7 @@ def errorcp(error: Exception | str) -> None:
 def nospacecp(text: str, prefix: bool = False) -> None:
     console.print(f"{f"{PREFIX}: " if prefix else ''} - {text}")
 
-def list_dir_to_table(list: list[str], title: str = "") -> None:
+def list_dir_to_table(entries: list[dict], title: str = "") -> None:
     table = Table(title=title)
 
     table.add_column("Name", justify="left", style="bold red")
@@ -38,9 +38,10 @@ def list_dir_to_table(list: list[str], title: str = "") -> None:
     table.add_column("Size", justify="right", style="green")
     table.add_column("Last Modified", justify="center", style="yellow")
     
-    for value in list:
-        data = value.split("|")
-        table.add_row(data[0], data[1], format_bytes(int(data[2])), data[3])
+    for entry in entries:
+        size = "-" if entry["size"] is None else format_bytes(entry["size"])
+        modified = "-" if entry["mtime"] is None else format_time(entry["mtime"])
+        table.add_row(escape(entry["name"]), entry["type"], size, modified)
 
     console.print("\n")
     console.print(table)
