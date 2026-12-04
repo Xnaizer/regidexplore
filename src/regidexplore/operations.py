@@ -80,8 +80,21 @@ def file_info(path: str) -> dict:
         "created": getattr(stats_info, "st_birthtime", None),
     }
     
-def make_folder(path: str) -> None:
-    pass
+def make_folder(path: str, folders: list[str]) -> tuple[list[str], list[tuple[str, str]]]:
+    created: list[str] = []
+    failed: list[tuple[str, str]] = []
+
+    for name in folders:
+        target = resolve_path(path, name)
+
+        try:
+            os.mkdir(target)
+            created.append(target)
+        except OSError as e:
+            failed.append((target, e.strerror or str(e)))
+
+    return created, failed
+    
 
 def create_file(path: str) -> None:
     pass

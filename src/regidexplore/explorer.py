@@ -1,7 +1,8 @@
 import os
 import shlex
+from rich.markup import escape
 from regidexplore.display import defaultcp, correctcp, errorcp, infocp, clear_console, list_dir_to_table, info_to_list, read_to_print, cautioncp
-from regidexplore.operations import list_dir, change_dir, file_info, read_file, resolve_path
+from regidexplore.operations import list_dir, change_dir, file_info, read_file, resolve_path, make_folder
 
 def start_explorer(path: str = ".") -> None:
     cwd = os.path.abspath(os.path.expanduser(path))
@@ -38,8 +39,8 @@ def start_explorer(path: str = ".") -> None:
                     cwd = change_dir(cwd, target)
 
                 case "info":
-                    reference_path = os.path.abspath(os.path.join(cwd, os.path.expanduser(" ".join(args))))
-                    info_to_list(file_info(reference_path))
+                    target = args[0] if args else "."
+                    info_to_list(file_info(resolve_path(cwd, target)))
 
                 case "read":
                     if not args:
@@ -50,6 +51,18 @@ def start_explorer(path: str = ".") -> None:
                     max_bytes = int(args[1]) if len(args) > 1 else 4096
                     content, truncated = read_file(path, max_bytes)
                     read_to_print(content, os.path.basename(path), truncated)
+
+                case "makefolder" | "mkdir" | "createdict":
+                    if not args:
+                        cautioncp(f"Usage: mkdir | makefolder | createdict <folder_name> {escape('[name2 ...]')}")
+                        continue
+                    
+                    created, failed = make_folder(cwd, args)
+
+                    for path in created:
+                        correctcp(f"Created: {escape(path)}")
+                    for path, reason in failed:
+                        errorcp(f"{escape(path)}: {escape(reason)}")
                 
                 case "pwd":
                     defaultcp("coming soon")
