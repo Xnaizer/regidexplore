@@ -1,6 +1,7 @@
 import os
-from regidexplore.display import defaultcp, correctcp, errorcp, infocp, clear_console, list_dir_to_table, info_to_list
-from regidexplore.operations import list_dir, change_dir, file_info
+import shlex
+from regidexplore.display import defaultcp, correctcp, errorcp, infocp, clear_console, list_dir_to_table, info_to_list, read_to_print, cautioncp
+from regidexplore.operations import list_dir, change_dir, file_info, read_file, resolve_path
 
 def start_explorer(path: str = ".") -> None:
     cwd = os.path.abspath(os.path.expanduser(path))
@@ -14,7 +15,13 @@ def start_explorer(path: str = ".") -> None:
         if not line:
             continue
 
-        command, *args = line.split()
+        try:
+            parts = shlex.split(line)
+        except ValueError:
+            cautioncp("Unbalanced quotes")
+            continue
+        
+        command, *args = parts
 
         try:
 
@@ -34,6 +41,15 @@ def start_explorer(path: str = ".") -> None:
                     reference_path = os.path.abspath(os.path.join(cwd, os.path.expanduser(" ".join(args))))
                     info_to_list(file_info(reference_path))
 
+                case "read":
+                    if not args:
+                        cautioncp("Usage: read <file> (max_bytes)")
+                        continue
+                    
+                    path = resolve_path(cwd, args[0])
+                    max_bytes = int(args[1]) if len(args) > 1 else 4096
+                    content, truncated = read_file(path, max_bytes)
+                    read_to_print(content, os.path.basename(path), truncated)
                 
                 case "pwd":
                     defaultcp("coming soon")

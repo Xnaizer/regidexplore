@@ -1,6 +1,8 @@
 from rich.console import Console
 from rich.markup import escape
 from rich.table import Table
+from rich.panel import Panel
+from rich.text import Text
 from regidexplore.utils import format_bytes, format_time
 
 console = Console()
@@ -69,7 +71,6 @@ def info_to_list(data: dict) -> None:
         ("Created", valuate(data["created"], format_time)),
     ]
 
-
     table = Table(title = f"Information of {escape(data['name'])}")
     table.add_column("Attribute", justify="left", style="cyan")
     table.add_column("Value", justify="left", style="green")
@@ -79,4 +80,13 @@ def info_to_list(data: dict) -> None:
     
     console.print()    
     console.print(table)
+    console.print()
+
+def read_to_print(content: str, file_name: str,  truncated: bool = False) -> None:
+    console.print()
+    console.print(Panel(
+        Text(content),
+        title=escape(file_name),
+        subtitle="truncated" if truncated else None,
+    ))
     console.print()
