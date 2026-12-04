@@ -2,7 +2,7 @@ import os
 import shlex
 from rich.markup import escape
 from regidexplore.display import defaultcp, correctcp, errorcp, infocp, clear_console, list_dir_to_table, info_to_list, read_to_print, cautioncp
-from regidexplore.operations import list_dir, change_dir, file_info, read_file, resolve_path, make_folder
+from regidexplore.operations import list_dir, change_dir, file_info, read_file, resolve_path, make_folder, create_file
 
 def start_explorer(path: str = ".") -> None:
     cwd = os.path.abspath(os.path.expanduser(path))
@@ -63,6 +63,16 @@ def start_explorer(path: str = ".") -> None:
                         correctcp(f"Created: {escape(path)}")
                     for path, reason in failed:
                         errorcp(f"{escape(path)}: {escape(reason)}")
+
+                case "touch" | "createfile":
+                    if not args:
+                        cautioncp(f"Usage touch <file> {escape('[content]')}")
+                        continue
+
+                    target = resolve_path(cwd, args[0])
+                    content = " ".join(args[1:])
+                    create_file(target, content)
+                    correctcp(f"Created: {escape(target)}")
                 
                 case "pwd":
                     defaultcp("coming soon")

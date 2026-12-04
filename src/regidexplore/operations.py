@@ -96,8 +96,9 @@ def make_folder(path: str, folders: list[str]) -> tuple[list[str], list[tuple[st
     return created, failed
     
 
-def create_file(path: str) -> None:
-    pass
+def create_file(path: str, content: str = "") -> None:
+    with open(path, "x", encoding="utf-8") as f:
+        f.write(content)
 
 def rename(path: str, new_name: str) -> None:
     pass
