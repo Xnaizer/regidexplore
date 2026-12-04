@@ -1,5 +1,6 @@
 import os
 import stat
+import shutil
 
 def resolve_path(cwd: str, target: str) -> str:
     return os.path.abspath(os.path.join(cwd, os.path.expanduser(target)))
@@ -118,7 +119,26 @@ def rename(path: str, new_name: str) -> str:
 
 
 def copy_path(src: str, dst: str) -> None:
-    pass
+    if not os.path.lexists(src):
+        raise FileNotFoundError(f"Path not found: {src}")
+
+    target = os.path.join(dst, os.path.basename(src)) if os.path.isdir(dst) else dst
+
+    if os.path.lexists(target):
+        raise FileExistsError(f"Already exits: {target}")
+
+    if os.path.isdir(src):
+        src_real = os.path.realpath(src)
+        target_real = os.path.realpath(target)
+
+        if os.path.commonpath([src_real, target_real]) == src_real:
+            raise ValueError(f"Cannot copy a folder into itself: {target}")
+
+        shutil.copytree(src, target, symlinks=True)
+    else:
+        shutil.copy2(src, target)
+
+    return target
 
 def move_path(src: str, dst: str) -> None:
     pass

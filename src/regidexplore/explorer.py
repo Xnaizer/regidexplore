@@ -2,7 +2,7 @@ import os
 import shlex
 from rich.markup import escape
 from regidexplore.display import defaultcp, correctcp, errorcp, infocp, clear_console, list_dir_to_table, info_to_list, read_to_print, cautioncp
-from regidexplore.operations import list_dir, change_dir, file_info, read_file, resolve_path, make_folder, create_file, rename
+from regidexplore.operations import list_dir, change_dir, file_info, read_file, resolve_path, make_folder, create_file, rename, copy_path
 
 def start_explorer(path: str = ".") -> None:
     cwd = os.path.abspath(os.path.expanduser(path))
@@ -24,6 +24,7 @@ def start_explorer(path: str = ".") -> None:
         
         command, *args = parts
 
+        print(args)
         try:
 
             match command:
@@ -81,6 +82,14 @@ def start_explorer(path: str = ".") -> None:
                     
                     new_path = rename(resolve_path(cwd, args[0]), args[1])
                     correctcp(f"Renamed to: {escape(new_path)}")
+
+                case "copy" | "cp":
+                    if len(args) != 2:
+                        cautioncp(f"Usage copy <source> <destination>")
+                        continue
+
+                    copied = copy_path(resolve_path(cwd, args[0]), resolve_path(cwd, args[1]))
+                    correctcp(f"Copied to: {escape(copied)}")
 
                 case "clear" | "cls":
                     clear_console()
