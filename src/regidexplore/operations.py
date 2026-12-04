@@ -100,8 +100,22 @@ def create_file(path: str, content: str = "") -> None:
     with open(path, "x", encoding="utf-8") as f:
         f.write(content)
 
-def rename(path: str, new_name: str) -> None:
-    pass
+def rename(path: str, new_name: str) -> str:
+    if not os.path.lexists(path):
+        raise FileNotFoundError(f"Path not found: {path}")
+    if new_name in ("",".","..") or os.sep in new_name or (os.altsep and os.altsep in new_name):
+        raise ValueError(f"Invalid new name (use mv to move): {new_name}")
+
+    target = os.path.join(os.path.dirname(path), new_name)
+    print(target)
+    print(path)
+
+    if os.path.lexists(target):
+        raise FileExistsError(f"Already exists: {target}")
+
+    os.rename(path, target)
+    return target
+
 
 def copy_path(src: str, dst: str) -> None:
     pass
