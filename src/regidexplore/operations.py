@@ -118,7 +118,7 @@ def rename(path: str, new_name: str) -> str:
     return target
 
 
-def copy_path(src: str, dst: str) -> None:
+def copy_path(src: str, dst: str) -> str:
     if not os.path.lexists(src):
         raise FileNotFoundError(f"Path not found: {src}")
 
@@ -140,8 +140,25 @@ def copy_path(src: str, dst: str) -> None:
 
     return target
 
-def move_path(src: str, dst: str) -> None:
-    pass
+def move_path(src: str, dst: str) -> str:
+    if not os.path.lexists(src):
+        raise FileNotFoundError(f"Path not found: {src}")
+
+    if os.path.isfile(dst):
+        raise ValueError(F"Cannot move path to a file: {dst}")
+
+    if not os.path.exists(os.path.dirname(dst)):
+        raise FileNotFoundError(f"Path not found: {os.path.dirname(dst)}")
+
+    src_real = os.path.realpath(src)
+    target_real = os.path.realpath(dst)
+
+    if os.path.commonpath([src_real, target_real]) == src_real:
+        raise ValueError(f"Cannot copy a folder into itself: {dst}")
+    
+    target = shutil.move(src, dst)
+
+    return target
 
 def remove(path: str) -> None:
     pass
