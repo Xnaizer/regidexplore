@@ -41,8 +41,8 @@ constants_help = [
         },
         {
             "function": "Remove File and Folder",
-            "command": "tba",
-            "summary": "tba"
+            "command": "remove",
+            "summary": "Delete a file or folder in target location"
         },
 
         {

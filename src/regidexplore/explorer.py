@@ -2,7 +2,7 @@ import os
 import shlex
 from rich.markup import escape
 from regidexplore.display import defaultcp, correctcp, errorcp, infocp, clear_console, list_dir_to_table, info_to_list, read_to_print, cautioncp, help
-from regidexplore.operations import list_dir, change_dir, file_info, read_file, resolve_path, make_folder, create_file, rename, copy_path, move_path
+from regidexplore.operations import list_dir, change_dir, file_info, read_file, resolve_path, make_folder, create_file, rename, copy_path, move_path, remove
 
 def start_explorer(path: str = ".") -> None:
     cwd = os.path.abspath(os.path.expanduser(path))
@@ -98,7 +98,16 @@ def start_explorer(path: str = ".") -> None:
                     moved = move_path(resolve_path(cwd, args[0]), resolve_path(cwd, args[1]))
                     correctcp(f"Moved {escape(args[0])} to {escape(moved)}")
 
+                case "rm" | "remove":
+                    if not args:
+                        cautioncp(f"Usage rm <folder or file>")
+                        continue
 
+                    target = " ".join(args)
+                    result = remove(resolve_path(cwd, target))
+
+                    cautioncp(f"Removing path cancelled: {target}") if result == None else correctcp(result)
+                    
                 case "help":
                     if args:
                         target = " ".join(args)

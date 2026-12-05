@@ -160,8 +160,23 @@ def move_path(src: str, dst: str) -> str:
 
     return target
 
-def remove(path: str) -> None:
-    pass
+def remove(path: str) -> str:
+    if not os.path.exists(path):
+        raise FileNotFoundError(f"Path not found: {path}")
+
+    if os.path.isdir(path):
+        confirm = input(f"Are you sure to delete this folder and file inside {path} (y or n) ?: ")
+
+        if str(confirm).lower() == "y":
+            shutil.rmtree(path)
+            return f"Folder and file inside it removed: {path}"
+        
+    elif os.path.isfile(path):
+        confirm = input(f"Are you sure to delete this file {path} (y or n) ?: ")
+        
+        if str(confirm).lower() == "y":
+            os.remove(path)
+            return f"File removed: {path}"
 
 def search_file(root: str, keyword: str) -> list[str]:
     pass

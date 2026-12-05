@@ -218,7 +218,16 @@ Usage:
             console.print()
 
         case "remove":
-            pass
+            console.print(Panel(
+                Text("""
+Delete a file or directory.
+
+Usage:
+  rm <folder or file>
+                """),
+                title="Delete Path Information"
+            ))
+            console.print()
 
         case "search_file":
             pass
