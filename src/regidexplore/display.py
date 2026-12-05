@@ -1,3 +1,5 @@
+from importlib.metadata import metadata
+from regidexplore.constants import constants_help
 from rich.console import Console
 from rich.markup import escape
 from rich.table import Table
@@ -30,7 +32,7 @@ def errorcp(error: Exception | str) -> None:
 
 # used for multiple output without spacing 
 def nospacecp(text: str, prefix: bool = False) -> None:
-    console.print(f"{f"{PREFIX}: " if prefix else ''} - {text}")
+    console.print(f"{f"{PREFIX}: " if prefix else ''}{text}")
 
 def list_dir_to_table(entries: list[dict], title: str = "") -> None:
     table = Table(title=title)
@@ -90,3 +92,197 @@ def read_to_print(content: str, file_name: str,  truncated: bool = False) -> Non
         subtitle="truncated" if truncated else None,
     ))
     console.print()
+
+
+def help(target: str | None = None) -> None:
+    console.print()
+    console.print("Regionsid CLI Explorer by [red]Xnaizer[/red]")
+    console.print(f"Current Version v{metadata('regidexplore')['version']}")
+
+    table = Table(title="List Of Commands Help")
+
+    match target:
+        case "list_dir":
+            console.print(Panel(
+                Text("""
+List all files and directories in the current working directory.
+
+Usage:
+  list_dir       -> List all visible items
+  list_dir -a    -> Include hidden items
+                """),
+                title="List Directory Information"
+            ))
+            console.print()
+
+        case "change_dir":
+            console.print(Panel(
+                Text("""
+Change the current working directory.
+
+Usage:
+  change_dir <path>
+
+Example:
+  change_dir ../documents
+                """),
+                title="Change Directory Information"
+            ))
+            console.print()
+
+        case "file_info":
+            console.print(Panel(
+                Text("""
+Display detailed information about a file or directory.
+
+Usage:
+  file_info <path>
+
+Information:
+  Name, type, extension, size, permissions, access status, and timestamps.
+                """),
+                title="File Information"
+            ))
+            console.print()
+
+        case "make_folder":
+            console.print(Panel(
+                Text("""
+Create one or multiple directories.
+
+Usage:
+  make_folder <folder_name> [folder_name ...]
+
+Example:
+  make_folder documents images projects
+                """),
+                title="Make Folder Information"
+            ))
+            console.print()
+
+        case "create_file":
+            console.print(Panel(
+                Text("""
+Create a new file with optional content.
+
+Usage:
+  create_file <path>
+
+Example:
+  create_file notes.txt
+                """),
+                title="Create File Information"
+            ))
+            console.print()
+
+        case "rename":
+            console.print(Panel(
+                Text("""
+Rename an existing file or directory.
+
+Usage:
+  rename <path> <new_name>
+
+Note:
+  Only renames within the same parent directory.
+                """),
+                title="Rename Information"
+            ))
+            console.print()
+
+        case "copy_path":
+            console.print(Panel(
+                Text("""
+Copy a file or directory to another location.
+
+Usage:
+  copy_path <source> <destination>
+
+Note:
+  Supports files and directories.
+                """),
+                title="Copy Path Information"
+            ))
+            console.print()
+
+        case "move_path":
+            console.print(Panel(
+                Text("""
+Move a file or directory to another location.
+
+Usage:
+  move_path <source> <destination>
+                """),
+                title="Move Path Information"
+            ))
+            console.print()
+
+        case "remove":
+            pass
+
+        case "search_file":
+            pass
+
+        case "folder_tree":
+            pass
+
+        case "read_file":
+            console.print(Panel(
+                Text("""
+Preview the contents of a text file.
+
+Usage:
+  read_file <path>
+
+Note:
+  Supports limited-size previews to avoid loading large files.
+                """),
+                title="Read File Information"
+            ))
+            console.print()
+
+        case _:
+            table.add_column("Available Functions", justify="left", style="cyan")
+            table.add_column("Commands", justify="center", style="green bold")
+            table.add_column("About", justify="left", style="yellow")
+
+            table.add_row(
+                "Help Information",
+                "help <command>",
+                "Display detailed help for a specific command."
+            )
+
+            for cmd in constants_help:
+                table.add_row(cmd['function'], cmd['command'], cmd['summary'])
+
+            console.print()
+            console.print(table)
+            console.print()
+
+
+def cli_help():
+    console.print()
+    console.print(Panel(
+        Text("""
+    RegIDExplore is a command-line file explorer for managing and inspecting files and directories.
+    
+    Available Commands:
+    
+      run [path]     Start the file explorer at the specified directory.
+      version        Display the current application version.
+      about          Display information about RegIDExplore.
+      help           Display available commands and usage information.
+    
+    Examples:
+    
+      regidexplore run
+      regidexplore run ~/Documents
+      regidexplore version
+      regidexplore about
+      regidexplore help
+        """),
+        title="RegIDExplore Help",
+        border_style="cyan"
+    ))
+    console.print()     
+

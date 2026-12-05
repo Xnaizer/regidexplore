@@ -1,7 +1,7 @@
 from importlib.metadata import metadata
 import typer
 from regidexplore.explorer import start_explorer
-from regidexplore.display import defaultcp, infocp
+from regidexplore.display import defaultcp, infocp, cli_help
 
 # get metadata for current program details in toml file
 package_metadata = metadata("regidexplore")
@@ -30,7 +30,7 @@ def about():
 
 @app.command()
 def help():
-    defaultcp("Coming soon")
+    cli_help()
 
 
 if __name__ == "__main__":
