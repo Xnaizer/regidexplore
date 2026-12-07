@@ -1,8 +1,8 @@
 import os
 import shlex
 from rich.markup import escape
-from regidexplore.display import defaultcp, correctcp, errorcp, infocp, clear_console, list_dir_to_table, info_to_list, read_to_print, cautioncp, help
-from regidexplore.operations import list_dir, change_dir, file_info, read_file, resolve_path, make_folder, create_file, rename, copy_path, move_path, remove
+from regidexplore.display import defaultcp, correctcp, errorcp, infocp, clear_console, list_dir_to_table, info_to_list, read_to_print, cautioncp, help, search_cp
+from regidexplore.operations import list_dir, change_dir, file_info, read_file, resolve_path, make_folder, create_file, rename, copy_path, move_path, remove, search_file
 
 def start_explorer(path: str = ".") -> None:
     cwd = os.path.abspath(os.path.expanduser(path))
@@ -107,6 +107,14 @@ def start_explorer(path: str = ".") -> None:
                     result = remove(resolve_path(cwd, target))
 
                     cautioncp(f"Removing path cancelled: {target}") if result == None else correctcp(result)
+
+                case "search" | "sr":
+                    if not args:
+                        cautioncp(f"Usage search <keyword>")
+                        continue
+
+                    keyword = " ".join(args)
+                    search_cp(search_file(cwd, keyword), cwd, keyword)
                     
                 case "help":
                     if args:

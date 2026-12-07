@@ -1,4 +1,5 @@
 from importlib.metadata import metadata
+import os
 from regidexplore.constants import constants_help
 from rich.console import Console
 from rich.markup import escape
@@ -230,7 +231,17 @@ Usage:
             console.print()
 
         case "search_file":
-            pass
+            console.print(Panel(
+                Text("""
+Search a file with given keyword in important folder only.
+
+Usage:
+  search <keyword>
+
+                """),
+                title="Search Keyword in Files Information"
+            ))
+            console.print()
 
         case "folder_tree":
             pass
@@ -295,3 +306,20 @@ def cli_help():
     ))
     console.print()     
 
+def less_basename(text: str, base_name: str) -> str:
+    index_basename = int(text.find(base_name))
+    return text[index_basename:]
+
+def search_cp(datas: list[str], root: str, keyword: str) -> None:
+    base_name = os.path.basename(root)
+    alter_value = []
+
+    for data in datas:
+        alter_value.append(less_basename(data, base_name))
+
+    console.print()    
+    console.print(Panel(
+        Text("\n".join(alter_value)),
+        title=escape(f"Searching '{keyword}' in {less_basename(root, base_name)}"),
+    ))
+    console.print()

@@ -47,8 +47,8 @@ constants_help = [
 
         {
             "function": "Search a File",
-            "command": "tba",
-            "summary": "tba"
+            "command": "search",
+            "summary": "Search a file with given keyword"
         },
         {
             "function": "Folder Tree",
@@ -61,3 +61,7 @@ constants_help = [
             "summary": "Read a file in current location"
         },
     ]
+
+AVOID_FOLDER = {
+    ".git", ".svn", ".hg", "node_modules", ".next", "dist", "venv", ".venv", "__pycache__", "vendor", "target", "build", ".gradle", ".idea", ".vscode", "$RECYCLE.BIN", "System Volume Information" 
+}

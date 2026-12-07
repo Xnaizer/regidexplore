@@ -1,6 +1,7 @@
 import os
 import stat
 import shutil
+from regidexplore.constants import AVOID_FOLDER
 
 def resolve_path(cwd: str, target: str) -> str:
     return os.path.abspath(os.path.join(cwd, os.path.expanduser(target)))
@@ -179,7 +180,20 @@ def remove(path: str) -> str:
             return f"File removed: {path}"
 
 def search_file(root: str, keyword: str) -> list[str]:
-    pass
+    result = []
+
+    for root, dirs, files in os.walk(root):
+
+        dirs[:] = [
+            d for d in dirs
+            if d not in AVOID_FOLDER and not d.startswith(".")
+        ]
+
+        for name in files:
+            if keyword.lower() in name.lower() and os.path.isfile(resolve_path(root, name)):
+                result.append(resolve_path(root, name))
+
+    return result
 
 def folder_tree(path: str, max_depth = 3):
     pass
