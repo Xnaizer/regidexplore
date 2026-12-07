@@ -51,11 +51,6 @@ constants_help = [
             "summary": "Search a file with given keyword"
         },
         {
-            "function": "Folder Tree",
-            "command": "tba",
-            "summary": "tba"
-        },
-        {
             "function": "Read File Content",
             "command": "read_file",
             "summary": "Read a file in current location"

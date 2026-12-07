@@ -195,9 +195,6 @@ def search_file(root: str, keyword: str) -> list[str]:
 
     return result
 
-def folder_tree(path: str, max_depth = 3):
-    pass
-
 def read_file(path: str, max_bytes = 4096) -> tuple[str,bool]:
     if max_bytes <= 0:
         raise ValueError(f"max_bytes must be greater than zero")

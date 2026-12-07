@@ -243,9 +243,6 @@ Usage:
             ))
             console.print()
 
-        case "folder_tree":
-            pass
-
         case "read_file":
             console.print(Panel(
                 Text("""
