@@ -14,6 +14,9 @@ dependencies = [
 [project.scripts]
 regidexplore = "regidexplore.cli:app"
 
+license = "MIT"
+license-files = ["LICENSE"]
+
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
